@@ -60,7 +60,6 @@ const tl = $('#historia .tl-track') && $('#historia');
 if (tl) {
   const track = $('.tl-track', tl), bar = $('.tl-progress i', tl), yrs = $$('.tl-years span', tl);
   const tick = () => {
-    if (innerWidth <= 860) { track.style.transform = ''; return; }
     const r = tl.getBoundingClientRect(), total = tl.offsetHeight - innerHeight;
     const p = Math.min(1, Math.max(0, -r.top / total)), n = track.children.length;
     track.style.transform = `translate3d(${-p * (n - 1) * 100}vw,0,0)`; bar.style.transform = `scaleX(${p})`;

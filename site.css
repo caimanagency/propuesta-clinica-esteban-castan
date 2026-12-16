@@ -359,11 +359,17 @@ footer ul{list-style:none;display:grid;gap:6px}
   .head2{gap:18px}
   .facts{grid-template-columns:1fr}
   .facts div{padding:22px 0;border-bottom:1px solid var(--line)}
-  .tl{height:auto}.tl-sticky{position:static;height:auto}
-  .tl-progress,.tl-years{display:none}
-  .tl-track{flex-direction:column;transform:none!important}
-  .tl-panel{flex:none;grid-template-columns:1fr;padding:36px var(--pad)}
-  .tl-panel .ph{height:auto;aspect-ratio:4/3}
+  .tl{height:calc(100svh * 3.6)}
+  .tl-sticky{height:100svh}
+  .tl-head{padding-top:86px}
+  .tl-head h2{font-size:2.1rem}
+  .tl-progress{margin-top:14px}
+  .tl-years{margin-top:10px;font-size:.8rem}
+  .tl-panel{grid-template-columns:1fr;align-content:start;align-items:start;gap:16px;padding:18px var(--pad) 20px}
+  .tl-panel>.ph{order:-1;height:min(27svh,260px)}
+  .tl-panel .yr{font-size:2.6rem;line-height:1}
+  .tl-panel h3{font-size:1.2rem;margin:8px 0 8px}
+  .tl-panel p{font-size:.92rem;line-height:1.55}
   .mosaic{position:static}
   .tr-list a{grid-template-columns:1fr 40px}
   .tr-list .ds{grid-column:1;grid-row:2;margin-top:-10px}
