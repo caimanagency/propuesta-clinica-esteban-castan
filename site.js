@@ -40,8 +40,12 @@ $$('.rv,.mask').forEach(el => io.observe(el));
 /* hero video */
 const hv = $('#heroVideo'), vt = $('#vidToggle');
 if (hv) {
-  if (reduce) { hv.removeAttribute('autoplay'); hv.pause(); }
-  hv.addEventListener('error', () => hv.remove(), true);
+  const n = +hv.dataset.parts || 0;
+  if (n && !reduce) {
+    Promise.all([...Array(n)].map((_, i) => fetch(hv.dataset.base + i).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); })))
+      .then(bufs => { hv.src = URL.createObjectURL(new Blob(bufs, { type: 'video/mp4' })); hv.play().catch(() => {}); })
+      .catch(() => { hv.src = hv.dataset.base.replace('.part', '.mp4'); hv.play().catch(() => {}); });
+  }
   if (vt) vt.addEventListener('click', () => { if (hv.paused) { hv.play(); vt.textContent = '❚❚'; vt.setAttribute('aria-label', 'Pausar vídeo'); } else { hv.pause(); vt.textContent = '▶'; vt.setAttribute('aria-label', 'Reproducir vídeo'); } });
 }
 
